@@ -1,6 +1,6 @@
 # Implementation Roadmap: `phomber-mcp`
 
-> **Current Status:** Phases 1–10 (local release preparation) are complete. Publication to GitHub/npm and upstream outreach have **not** been executed and require explicit authorization.
+> **Current Status:** All 10 phases are implemented and verified. Public repository `https://github.com/DkHrR/phomber-mcp` is live with all 7 hosted GitHub Actions CI jobs passing; `v0.1.0` release metadata is prepared for npm publication.
 
 ## 1. Ten-Phase Roadmap
 
@@ -116,7 +116,8 @@ flowchart LR
 - [x] Upgraded `.github/workflows/ci.yml` to `actions/checkout@v7` and `actions/setup-node@v7` (matching upstream `s41r4j/phomber`).
 - [x] Added `.gitattributes`, updated `.gitignore`, improved `package.json` description/keywords, and authored [RELEASING.md](RELEASING.md) with draft `v0.1.0` release notes.
 - [x] Prepared local upstream issue/PR/docs-patch drafts (outside repo in release-preparation bundle) validated against upstream commit `94ffbeb72d2efaefc476fe7f13d167f981d26a1b`.
-- [ ] **Pending explicit authorization:** Create public GitHub repo, push `main`, execute hosted CI, remove `"private": true`, publish `phomber-mcp@0.1.0`, and optionally submit upstream docs PR.
+- [x] Created public GitHub repository `https://github.com/DkHrR/phomber-mcp`, enabled Private Vulnerability Reporting, pushed `main`, and passed all 7 hosted CI jobs (`ubuntu-latest`, `macos-latest`, `windows-latest` × Node `22`/`24`, plus Node `22.12.0`).
+- [ ] Complete authorized npm publication of `phomber-mcp@0.1.0`, tag `v0.1.0`, and create GitHub Release `v0.1.0`.
 
 ---
 

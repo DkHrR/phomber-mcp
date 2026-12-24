@@ -39,15 +39,28 @@ The synthetic **Project Helios** demo creates three fictional investigations (`A
 
 ## Quick Start
 
-> **Note:** `phomber-mcp` (`0.1.0`) is currently private (`"private": true`) and **not yet published to npm**. Run it from a local checkout. See [docs/RELEASING.md](docs/RELEASING.md) for the future authorized publication sequence.
-
 **Prerequisites**
 
 - **Production runtime:** Node.js `>=22.12.0`
 - **Development tooling (building & testing):** Node.js `>=22.18.0` on the Node 22 line, or Node.js `>=24.0.0` (see [docs/COMPATIBILITY.md](docs/COMPATIBILITY.md))
 
+### Run from npm (Recommended)
+
 ```sh
-# 1. Install dependencies & build production ESM output
+# Run directly with pinned version (STDIO mode; waits for JSON-RPC on stdin)
+npx -y phomber-mcp@0.1.0
+
+# Or install globally
+npm install -g phomber-mcp@0.1.0
+phomber-mcp
+```
+
+### Run from Source & Synthetic Demo
+
+```sh
+# 1. Clone, install dependencies & build production ESM output
+git clone https://github.com/DkHrR/phomber-mcp.git
+cd phomber-mcp
 npm ci
 npm run build
 
@@ -64,8 +77,8 @@ npm run demo:clean
 
 > **Do not confuse server modes:**
 >
-> - `npm run demo:start` — launches the MCP server strictly against `.demo/workspace` in **`strict`** privacy mode (never opens `~/.phomber`).
-> - `npm start` — launches the production STDIO server against your configured `PHOMBER_HOME` (defaults to `~/.phomber` / `%USERPROFILE%\.phomber` if unset).
+> - `node scripts/demo-workspace.mjs start` — launches the MCP server strictly against `.demo/workspace` in **`strict`** privacy mode (never opens `~/.phomber`).
+> - `npm start` / `phomber-mcp` — launches the production STDIO server against your configured `PHOMBER_HOME` (defaults to `~/.phomber` / `%USERPROFILE%\.phomber` if unset).
 > - `npm run dev` — runs directly from TypeScript via `tsx` for local development only.
 
 ## Agent Configuration
@@ -74,12 +87,14 @@ npm run demo:clean
 
 For Antigravity App, place the configuration at **`.agents/mcp_config.json` in the opened project root** (not only inside a nested `.demo/` folder, or the parent workspace will not register it). Confirm **Workspace Trust**, then restart or start a fresh conversation.
 
+Using the published npm package (pinned to `0.1.0`):
+
 ```json
 {
   "mcpServers": {
     "phomber-mcp": {
-      "command": "<ABSOLUTE_PATH_TO_NODE>",
-      "args": ["<ABSOLUTE_PATH_TO_REPO>/dist/index.js"],
+      "command": "npx",
+      "args": ["-y", "phomber-mcp@0.1.0"],
       "env": {
         "PHOMBER_HOME": "<ABSOLUTE_PATH_TO_WORKSPACE>",
         "PHOMBER_MCP_PRIVACY_MODE": "strict"
@@ -94,7 +109,7 @@ For Antigravity App, place the configuration at **`.agents/mcp_config.json` in t
 }
 ```
 
-Windows paths with spaces are supported directly inside JSON strings (e.g., `"C:\\Program Files\\nodejs\\node.exe"`). Optional `"tools": { "server_info": { "eager": true } }` eager-loads `server_info`; remove that block if a host parser rejects it.
+Or using a local source build (`"command": "<ABSOLUTE_PATH_TO_NODE>"`, `"args": ["<ABSOLUTE_PATH_TO_REPO>/dist/index.js"]`). Windows paths with spaces are supported directly inside JSON strings (e.g., `"C:\\Program Files\\nodejs\\node.exe"`). Optional `"tools": { "server_info": { "eager": true } }` eager-loads `server_info`; remove that block if a host parser rejects it.
 
 ### Other MCP Hosts (Examples Prepared — Pending Live Verification)
 
@@ -168,7 +183,7 @@ See [docs/PRIVACY.md](docs/PRIVACY.md), [docs/SECURITY.md](docs/SECURITY.md), an
 | **Raw JSON-RPC STDIO (`--omit=dev` tarball)**                         | **Programmatically verified** | `npm run test:smoke` (`standard` + `strict`)                          |
 | **Claude Desktop / Cursor / VS Code / Codex / `agy` / MCP Inspector** | **Prepared — pending**        | Config examples ready; live execution not yet performed               |
 | **Windows 10 (x64) / Node `v24.14.1`**                                | **Locally verified**          | Full test, coverage, smoke, and benchmark suites                      |
-| **Linux / macOS / Node 22**                                           | **CI configured — pending**   | `.github/workflows/ci.yml` not yet executed on GitHub                 |
+| **Ubuntu / macOS / Windows (`Node 22`, `24`, `22.12.0` prod)**        | **CI verified**               | All 7 GitHub Actions jobs passed (`ubuntu`, `macos`, `windows`)       |
 
 Detailed benchmarks (10 / 100 / 1,000 synthetic reports; Windows 10, i3-7100U, 3.9 GiB RAM; bounded defaults `list_reports=200`, `search_reports=50`) are recorded in [docs/BENCHMARKS.md](docs/BENCHMARKS.md).
 
@@ -225,7 +240,7 @@ See [docs/TESTING.md](docs/TESTING.md) and [docs/README.md](docs/README.md).
 
 ## Roadmap
 
-Local preparation for all [ten phases](docs/ROADMAP.md) is complete. Hosted CI and publication are pending.
+10-phase development plan ([docs/ROADMAP.md](docs/ROADMAP.md)): `v0.1.0` prepared with all 7 GitHub Actions CI jobs passing.
 
 ## Contributing
 

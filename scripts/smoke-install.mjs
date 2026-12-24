@@ -15,9 +15,19 @@ import { fileURLToPath } from "node:url";
 
 const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const npmCmd = process.platform === "win32" ? "npm.cmd" : "npm";
+const bundledNpmCli = path.join(
+  path.dirname(process.execPath),
+  "node_modules",
+  "npm",
+  "bin",
+  "npm-cli.js",
+);
 function runNpm(args, options = {}) {
   if (typeof process.env.npm_execpath === "string" && process.env.npm_execpath.length > 0) {
     return execFileSync(process.execPath, [process.env.npm_execpath, ...args], options);
+  }
+  if (existsSync(bundledNpmCli)) {
+    return execFileSync(process.execPath, [bundledNpmCli, ...args], options);
   }
   return execFileSync(npmCmd, args, { ...options, shell: process.platform === "win32" });
 }

@@ -1,6 +1,6 @@
 # Releasing `phomber-mcp`
 
-> **Status:** `phomber-mcp` `0.1.0` is currently an **unreleased** release candidate with `"private": true` in `package.json`. Do **not** run publication commands without explicit maintainer authorization.
+> **Status:** `phomber-mcp` `0.1.0` release metadata is configured for `https://github.com/DkHrR/phomber-mcp`. Only run publication commands with explicit maintainer authorization.
 
 ## 1. Pre-Release Checklist
 

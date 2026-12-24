@@ -2,7 +2,15 @@
   "name": "phomber-mcp",
   "version": "0.1.0",
   "description": "A local-first, read-only MCP server for reviewing PH0MBER Gen2 investigations, evidence, citations and historical revisions.",
-  "private": true,
+  "author": "Dhruv Amoldeep Shinde",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/DkHrR/phomber-mcp.git"
+  },
+  "homepage": "https://github.com/DkHrR/phomber-mcp#readme",
+  "bugs": {
+    "url": "https://github.com/DkHrR/phomber-mcp/issues"
+  },
   "type": "module",
   "license": "MIT",
   "keywords": [

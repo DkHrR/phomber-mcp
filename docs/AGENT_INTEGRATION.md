@@ -7,8 +7,8 @@ This guide covers connecting local AI agent hosts to `phomber-mcp` over **STDIO*
 ## 1. Prerequisites
 
 - Node.js `>=22.12.0` (production runtime floor; `>=22.18.0` on Node 22 or `>=24` for dev tooling).
-- Built local server (`npm ci && npm run build`) producing `dist/index.js`.
-- An existing PH0MBER Gen2 workspace (or the synthetic demo created via `npm run demo:setup`).
+- Published package (`npx -y phomber-mcp@0.1.0`) or a built local checkout (`npm ci && npm run build`).
+- An existing PH0MBER Gen2 workspace (or the synthetic demo created via `npm run demo:setup` from a source checkout).
 
 ## 2. Standard vs. Strict Configuration
 
@@ -25,8 +25,8 @@ Set environment variables in your host config:
 {
   "mcpServers": {
     "phomber-mcp": {
-      "command": "node",
-      "args": ["/absolute/path/to/phomber-mcp/dist/index.js"],
+      "command": "npx",
+      "args": ["-y", "phomber-mcp@0.1.0"],
       "env": {
         "PHOMBER_HOME": "/absolute/path/to/workspace",
         "PHOMBER_MCP_PRIVACY_MODE": "strict"
@@ -35,7 +35,7 @@ Set environment variables in your host config:
   }
 }
 ```
-See [ANTIGRAVITY.md](ANTIGRAVITY.md) for workspace vs. global path caveats.
+See [ANTIGRAVITY.md](ANTIGRAVITY.md) for workspace vs. global path caveats and local-checkout examples (`node /absolute/path/to/phomber-mcp/dist/index.js`).
 
 ### Claude Desktop (`claude_desktop_config.json`)
 - macOS: `~/Library/Application Support/Claude/claude_desktop_config.json`
@@ -53,8 +53,8 @@ VS Code uses a top-level `"servers"` key and `"type": "stdio"`:
   "servers": {
     "phomber-mcp": {
       "type": "stdio",
-      "command": "node",
-      "args": ["/absolute/path/to/phomber-mcp/dist/index.js"],
+      "command": "npx",
+      "args": ["-y", "phomber-mcp@0.1.0"],
       "env": {
         "PHOMBER_HOME": "/absolute/path/to/workspace",
         "PHOMBER_MCP_PRIVACY_MODE": "strict"
@@ -67,8 +67,8 @@ VS Code uses a top-level `"servers"` key and `"type": "stdio"`:
 ### Codex CLI (`config.toml` — prepared example, not host-verified)
 ```toml
 [mcp_servers.phomber-mcp]
-command = "node"
-args = ["/absolute/path/to/phomber-mcp/dist/index.js"]
+command = "npx"
+args = ["-y", "phomber-mcp@0.1.0"]
 
 [mcp_servers.phomber-mcp.env]
 PHOMBER_HOME = "/absolute/path/to/workspace"

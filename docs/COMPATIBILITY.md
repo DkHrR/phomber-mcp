@@ -15,9 +15,9 @@
 | OS | Node.js | Status | Notes |
 | --- | --- | --- | --- |
 | **Windows 10 (`win32`, x64)** | `v24.14.1` | **Verified locally** | Full suite (unit, integration, privacy, junction, hard-link, spaces/Unicode, read-only file, tarball smoke, benchmarks) |
-| **Windows (`windows-latest`)** | `22`, `24` | Configured in CI — **not yet executed** | Repository has not been pushed to GitHub |
-| **Linux (`ubuntu-latest`)** | `22`, `24` (+ `22.12.0` prod) | Configured in CI — **not yet executed** | Earlier Phase 3A/3B/4 independent review ran on Linux Node 24; Phase 7 not yet executed on Linux |
-| **macOS (`macos-latest`)** | `22`, `24` | Configured in CI — **not yet executed** | Not yet executed |
+| **Windows (`windows-latest`)** | `22`, `24` | **Verified in GitHub Actions CI** | Passed all steps on `main` (`npm ci`, `typecheck`, `lint`, `format:check`, `build`, `test:coverage`, `test:smoke`, `npm pack --dry-run`) |
+| **Linux (`ubuntu-latest`)** | `22`, `24` (+ `22.12.0` prod) | **Verified in GitHub Actions CI** | Passed matrix jobs plus `Production minimum runtime (Node 22.12.0)` prod-only tarball smoke job |
+| **macOS (`macos-latest`)** | `22`, `24` | **Verified in GitHub Actions CI** | Passed all steps on `main` |
 
 ## 3. Upstream PH0MBER Compatibility
 
