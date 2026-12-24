@@ -1,0 +1,38 @@
+name: Bug report
+description: Report a reproducible bug using synthetic data only.
+title: "[bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Privacy warning:** Do **not** attach real PH0MBER reports, personal data, credentials, API keys, or private filesystem paths. Use synthetic fixtures only.
+  - type: textarea
+    id: summary
+    attributes:
+      label: What happened?
+      description: Describe the observed behavior and the expected behavior.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Minimal synthetic reproduction
+      description: Steps, tool call input, or minimal synthetic fixture to reproduce the issue.
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Environment
+      description: OS, Node.js version, privacy mode (`standard` or `strict`), and MCP host (if applicable).
+      placeholder: Windows 10 x64, Node v24.14.1, strict, Antigravity App 2.43.0
+    validations:
+      required: true
+  - type: checkboxes
+    id: safety
+    attributes:
+      label: Data safety check
+      options:
+        - label: I confirm this report contains no real personal data, credentials, or private investigation files.
+          required: true

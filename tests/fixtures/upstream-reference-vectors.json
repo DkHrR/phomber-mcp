@@ -1,0 +1,106 @@
+{
+  "provenance": {
+    "upstream_repository": "https://github.com/s41r4j/phomber",
+    "commit_hash": "94ffbeb72d2efaefc476fe7f13d167f981d26a1b",
+    "source_file": "src/core/trust.ts",
+    "generated_by": "Direct execution of upstream canonicalJSON, contentHash, and findingFingerprint under Node.js v24.14.1 on 2026-12-22",
+    "data_notice": "100% synthetic dummy data; no real personal information."
+  },
+  "vectors": {
+    "simple": {
+      "input": {
+        "b": 2,
+        "a": 1,
+        "nested": {
+          "z": "héllo",
+          "a": [3, { "y": true, "x": null }, "🚀"]
+        }
+      },
+      "expected_canonical": "{\"a\":1,\"b\":2,\"nested\":{\"a\":[3,{\"x\":null,\"y\":true},\"🚀\"],\"z\":\"héllo\"}}",
+      "expected_sha256": "992af0442fc7d77748faf8825a617251d0f4db8d012c1ea0e429cb1fdecd5c39"
+    },
+    "unicodeKeys": {
+      "input": {
+        "é": 1,
+        "z": 2,
+        "a": 3,
+        "Z": 4,
+        "😀": 5,
+        "_": 6
+      },
+      "expected_canonical": "{\"Z\":4,\"_\":6,\"a\":3,\"z\":2,\"é\":1,\"😀\":5}",
+      "expected_sha256": "a4ad97ddc5da06e7713d4860dc715e70c5a344b5c68475e93d4debfc8a583297"
+    },
+    "withUndefined": {
+      "note": "Programmatic input with undefined property value (cannot be represented directly in JSON file).",
+      "expected_canonical": "{\"a\":1,\"c\":[1,{\"keep\":\"yes\"}]}",
+      "expected_sha256": "25f8c8aec082b7bac3ca7f054dff531267b24f606c8025bc144aff050a0bcd5a"
+    },
+    "snapshotPayload": {
+      "input": {
+        "url": "https://example.org/profile/avery-example",
+        "content": "Avery Example — synthetic snapshot."
+      },
+      "expected_canonical": "{\"content\":\"Avery Example — synthetic snapshot.\",\"url\":\"https://example.org/profile/avery-example\"}",
+      "expected_sha256": "6fa599616baefdbaa0f997fbe9d02e6c5623d12c2eea57dd4b7b5314cd546a35"
+    },
+    "findingFingerprint": {
+      "finding": {
+        "id": "0123456789abcdef",
+        "category": "professional",
+        "field": "company",
+        "value": "Northwind Robotics Lab",
+        "status": "verified",
+        "source_ids": ["fedcba9876543210"],
+        "confidence": {
+          "score": null,
+          "explanation": "Exact field from synthetic fixture."
+        },
+        "identity": "anchored"
+      },
+      "investigation": {
+        "input": {
+          "schema_version": "1.0",
+          "subject": {
+            "type": "person",
+            "name": "Avery Example",
+            "location": "Synthetic City"
+          }
+        },
+        "evidence": [
+          {
+            "id": "1111222233334444",
+            "finding_id": "0123456789abcdef",
+            "source_id": "fedcba9876543210",
+            "excerpt": "company: Northwind Robotics Lab",
+            "retrieved_at": "2026-11-18T09:01:00.000Z"
+          },
+          {
+            "id": "9999888877776666",
+            "finding_id": "other00000000000",
+            "source_id": "fedcba9876543210",
+            "excerpt": "unrelated",
+            "retrieved_at": "2026-11-18T09:01:00.000Z"
+          }
+        ],
+        "sources": [
+          {
+            "id": "fedcba9876543210",
+            "adapter": "github",
+            "url": "https://api.github.com/users/avery-example",
+            "retrieved_at": "2026-11-18T09:01:00.000Z",
+            "status": "ok"
+          },
+          {
+            "id": "0000000000000000",
+            "adapter": "dns",
+            "url": "https://dns.google/resolve?name=example.org",
+            "retrieved_at": "2026-11-18T09:01:00.000Z",
+            "status": "ok"
+          }
+        ]
+      },
+      "expected_sha256": "9681cc3fd659fb44f1fbb2ca07aeffadb63ccba1519ee95417ec9ffa91466898"
+    }
+  }
+}

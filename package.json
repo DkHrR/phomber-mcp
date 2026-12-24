@@ -1,0 +1,74 @@
+{
+  "name": "phomber-mcp",
+  "version": "0.1.0",
+  "description": "A local-first, read-only MCP server for reviewing PH0MBER Gen2 investigations, evidence, citations and historical revisions.",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "phomber",
+    "osint",
+    "evidence",
+    "investigation",
+    "privacy",
+    "typescript",
+    "ai-agents"
+  ],
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "bin": {
+    "phomber-mcp": "dist/index.js"
+  },
+  "files": [
+    "dist",
+    "LICENSE",
+    "THIRD_PARTY_NOTICES.md",
+    "README.md",
+    "SECURITY.md",
+    "CONTRIBUTING.md",
+    "CHANGELOG.md",
+    "docs"
+  ],
+  "scripts": {
+    "dev": "tsx src/index.ts",
+    "clean": "node -e \"import('node:fs').then(fs => fs.rmSync('dist', { recursive: true, force: true }))\"",
+    "build": "npm run clean && tsc -p tsconfig.build.json",
+    "start": "node dist/index.js",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:unit": "vitest run tests/unit",
+    "test:integration": "vitest run tests/integration",
+    "test:coverage": "vitest run --coverage",
+    "test:smoke": "node scripts/smoke-install.mjs",
+    "benchmark": "node scripts/benchmark.mjs",
+    "demo:setup": "node scripts/demo-workspace.mjs setup",
+    "demo:verify": "node scripts/demo-workspace.mjs verify",
+    "demo:start": "node scripts/demo-workspace.mjs start",
+    "demo:clean": "node scripts/demo-workspace.mjs clean",
+    "check": "npm run typecheck && npm run lint && npm run format:check && npm run build && npm test",
+    "check:release": "npm run typecheck && npm run lint && npm run format:check && npm run build && npm run test:coverage && npm run test:smoke && npm pack --dry-run"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/server": "^2.6.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@modelcontextprotocol/client": "^2.6.0",
+    "@types/node": "^22.20.8",
+    "@vitest/coverage-v8": "^5.1.2",
+    "eslint": "^10.17.0",
+    "prettier": "^3.10.3",
+    "tsx": "^4.23.16",
+    "typescript": "~5.9.3",
+    "typescript-eslint": "^8.77.0",
+    "vitest": "^5.1.2"
+  }
+}

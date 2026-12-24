@@ -1,0 +1,30 @@
+name: Feature request
+description: Suggest a read-only capability or documentation improvement.
+title: "[feature]: "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Note: `phomber-mcp` is strictly local-first and read-only. Live reconnaissance, report mutation, and paid AI API integrations are out of scope.
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem or use case
+      description: Describe what workflow is missing or harder than it should be.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed change
+      description: Outline the tool, option, or doc improvement and any privacy/security considerations.
+    validations:
+      required: true
+  - type: checkboxes
+    id: scope
+    attributes:
+      label: Scope check
+      options:
+        - label: This request preserves local-first, read-only behavior with no live data collection or telemetry.
+          required: true

@@ -1,0 +1,33 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+*.tsbuildinfo
+
+# Test & coverage
+coverage/
+
+# Logs & OS files
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db
+
+# Environment, npm auth & local secrets
+.env
+.env.*
+!.env.example
+.npmrc
+
+# Pack & review archives
+*.tgz
+*.zip
+
+# Local synthetic demo workspace & personal reports
+.demo/
+reports/
+
+# Machine-specific local MCP configuration & agent state
+.agents/mcp_config.json
+.agents/local/
